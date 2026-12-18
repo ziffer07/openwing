@@ -1,0 +1,14 @@
+diff --git a/aircraft/c172x/c172x.xml b/aircraft/c172x/c172x.xml
+index 8f121c16..02c1dd1b 100644
+--- a/aircraft/c172x/c172x.xml
++++ b/aircraft/c172x/c172x.xml
+@@ -1215,9 +1215,7 @@
+         </axis>
+ 
+     </aerodynamics>
+-<!--
+     <input port="1137"/>
+--->
+ 
+     <output name="JSBout172B.csv" type="CSV" rate="10">
+         <rates> ON             </rates>
