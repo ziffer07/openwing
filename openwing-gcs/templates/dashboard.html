@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101820">
+    <title>OpenWing | Flight telemetry</title>
+    <link rel="stylesheet" href="/assets/dashboard.css">
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">OPENWING · GROUND CONTROL</p>
+          <h1>Flight telemetry</h1>
+        </div>
+        <div class="connection" aria-live="polite">
+          <span id="connection-indicator" class="indicator"></span>
+          <span id="connection-label">Connecting</span>
+        </div>
+      </header>
+
+      <section class="readouts" aria-label="Current aircraft state">
+        <article class="readout">
+          <span class="readout-label">Airspeed</span>
+          <strong><span id="airspeed">--</span><small>m/s</small></strong>
+        </article>
+        <article class="readout">
+          <span class="readout-label">Altitude</span>
+          <strong><span id="altitude">--</span><small>m</small></strong>
+        </article>
+        <article class="readout">
+          <span class="readout-label">Roll</span>
+          <strong><span id="roll">--</span><small>°</small></strong>
+        </article>
+        <article class="readout">
+          <span class="readout-label">Pitch</span>
+          <strong><span id="pitch">--</span><small>°</small></strong>
+        </article>
+        <article class="readout">
+          <span class="readout-label">Heading</span>
+          <strong><span id="heading">--</span><small>°</small></strong>
+        </article>
+        <article class="readout readout-time">
+          <span class="readout-label">Simulation time</span>
+          <strong><span id="sim-time">--</span><small>s</small></strong>
+        </article>
+      </section>
+
+      <section class="charts" aria-label="Aircraft attitude and rate history">
+        <article class="chart-card">
+          <h2>Roll angle <span>degrees</span></h2>
+          <div class="chart-container"><canvas id="roll-chart"></canvas></div>
+        </article>
+        <article class="chart-card">
+          <h2>Pitch angle <span>degrees</span></h2>
+          <div class="chart-container"><canvas id="pitch-chart"></canvas></div>
+        </article>
+        <article class="chart-card chart-wide">
+          <h2>Roll rate <span>rad/s</span></h2>
+          <div class="chart-container"><canvas id="roll-rate-chart"></canvas></div>
+        </article>
+      </section>
+
+      <footer>Read-only dashboard · telemetry via JSBSim UDP</footer>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script src="/assets/dashboard.js"></script>
+  </body>
+</html>
