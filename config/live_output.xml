@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<output
+    name="127.0.0.1"
+    type="SOCKET"
+    port="5501"
+    protocol="UDP"
+    rate="20">
+
+    <property>simulation/sim-time-sec</property>
+    <property>velocities/vtrue-fps</property>
+    <property>position/h-sl-ft</property>
+    <property>attitude/phi-deg</property>
+    <property>attitude/theta-deg</property>
+    <property>attitude/psi-deg</property>
+    <property>aero/alpha-deg</property>
+    <property>aero/beta-deg</property>
+    <property>velocities/p-rad_sec</property>
+    <property>velocities/q-rad_sec</property>
+    <property>velocities/r-rad_sec</property>
+
+    <!-- Autopilot setpoints and status -->
+    <property>ap/altitude_setpoint</property>
+    <property>ap/heading_setpoint</property>
+    <property>ap/altitude_hold</property>
+    <property>ap/heading_hold</property>
+
+    <!-- Autopilot commands -->
+    <property>ap/aileron_cmd</property>
+    <property>ap/elevator_cmd</property>
+    <property>ap/throttle-cmd-norm</property>
+
+    <!-- Actual control surface positions, in radians -->
+    <property>fcs/elevator-pos-rad</property>
+    <property>fcs/right-aileron-pos-rad</property>
+
+</output>
