@@ -1,0 +1,4 @@
+/telemetry/target/
+/telemetry/logs/
+/telemetry/plots/
+/openwing-gcs/target/

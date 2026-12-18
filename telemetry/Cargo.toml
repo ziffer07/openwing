@@ -1,0 +1,13 @@
+[package]
+name = "telemetry"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+csv = "1.4.0"
+minifb = "0.29.1"
+plotters = {
+    version = "0.3",
+    default-features = false,
+    features = ["bitmap_backend", "bitmap_encoder", "line_series", "ab_glyph"]
+}
