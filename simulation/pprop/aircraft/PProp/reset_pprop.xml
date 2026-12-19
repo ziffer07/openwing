@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<initialize name="PProp first-pass in flight">
+  <latitude unit="DEG">28.0</latitude>
+  <longitude unit="DEG">-90.0</longitude>
+  <altitude unit="FT">328.084</altitude>
+  <vt unit="KTS">29.0</vt>
+  <gamma unit="DEG">0.0</gamma>
+  <phi unit="DEG">0.0</phi>
+  <theta unit="DEG">3.0</theta>
+  <psi unit="DEG">0.0</psi>
+  <running>0</running>
+</initialize>

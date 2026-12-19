@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+  First-pass 5 inch, 2-blade propeller model.
+  Replace coefficients with measured or published propeller data.
+-->
+<propeller name="PProp 5x4.5" version="1.0">
+  <ixx unit="KG*M2">2.20e-05</ixx>
+  <diameter unit="IN">5.0</diameter>
+  <numblades>2</numblades>
+  <constspeed>0</constspeed>
+  <table name="C_THRUST" type="internal">
+    <tableData>
+      0.000  0.105
+      0.050  0.098
+      0.100  0.090
+      0.150  0.080
+      0.200  0.068
+      0.250  0.055
+      0.300  0.040
+      0.350  0.024
+      0.400  0.008
+      0.450 -0.008
+    </tableData>
+  </table>
+  <table name="C_POWER" type="internal">
+    <tableData>
+      0.000  0.060
+      0.050  0.058
+      0.100  0.055
+      0.150  0.052
+      0.200  0.048
+      0.250  0.044
+      0.300  0.039
+      0.350  0.034
+      0.400  0.029
+      0.450  0.024
+    </tableData>
+  </table>
+</propeller>

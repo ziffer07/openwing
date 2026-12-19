@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!--
+  First-pass brushless motor model for the PProp.
+  The 2800 KV value is published model data.
+  The resistance and no-load current are provisional estimates.
+-->
+<brushless_dc_motor name="PProp 2800KV">
+  <velocityconstant>2800</velocityconstant>
+  <coilresistance>0.08</coilresistance>
+  <noloadcurrent>0.8</noloadcurrent>
+  <maxvolts>11.1</maxvolts>
+</brushless_dc_motor>
