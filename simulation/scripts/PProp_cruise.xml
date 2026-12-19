@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<runscript xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="http://jsbsim.sf.net/JSBSimScript.xsd"
+  name="PProp first-pass straight flight">
+  <description>Approximate PProp straight flight at 15 m/s without an autopilot</description>
+  <use aircraft="PProp" initialize="reset_pprop"/>
+  <run start="0.0" end="60.0" dt="0.0083333">
+    <property value="0" persistent="true">simulation/run_id</property>
+    <event name="Start motor">
+      <condition>simulation/sim-time-sec ge 0.01</condition>
+      <set name="fcs/throttle-cmd-norm" action="FG_RAMP" value="0.60" tc="1.0"/>
+      <notify/>
+    </event>
+    <event name="Report final state">
+      <condition>simulation/sim-time-sec ge 59.0</condition>
+      <notify>
+        <property>simulation/sim-time-sec</property>
+        <property>velocities/vtrue-kts</property>
+        <property>position/h-sl-ft</property>
+        <property>attitude/phi-deg</property>
+        <property>attitude/theta-deg</property>
+        <property>attitude/psi-deg</property>
+        <property>aero/alpha-deg</property>
+        <property>fcs/throttle-pos-norm</property>
+        <property>propulsion/engine/thrust-lbs</property>
+      </notify>
+    </event>
+  </run>
+</runscript>
