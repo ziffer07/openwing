@@ -325,4 +325,5 @@
       </function>
     </axis>
   </aerodynamics>
+  <input port="1139"/>
 </fdm_config>

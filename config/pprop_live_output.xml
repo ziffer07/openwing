@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<output
+    name="127.0.0.1"
+    type="SOCKET"
+    port="5501"
+    protocol="UDP"
+    rate="20">
+
+    <property>simulation/sim-time-sec</property>
+    <property>velocities/vtrue-fps</property>
+    <property>position/h-sl-ft</property>
+    <property>attitude/phi-deg</property>
+    <property>attitude/theta-deg</property>
+    <property>attitude/psi-deg</property>
+    <property>aero/alpha-deg</property>
+    <property>aero/beta-deg</property>
+    <property>velocities/p-rad_sec</property>
+    <property>velocities/q-rad_sec</property>
+    <property>velocities/r-rad_sec</property>
+
+    <!-- PProp control and surface state; remaining fields keep the GCS packet shape. -->
+    <property>fcs/throttle-cmd-norm</property>
+    <property>fcs/elevator-pos-rad</property>
+    <property>fcs/right-aileron-pos-rad</property>
+    <property>fcs/left-aileron-pos-rad</property>
+    <property>fcs/rudder-pos-rad</property>
+    <property>fcs/throttle-pos-norm</property>
+    <property>fcs/aileron-cmd-norm</property>
+    <property>fcs/elevator-cmd-norm</property>
+    <property>fcs/rudder-cmd-norm</property>
+
+</output>
