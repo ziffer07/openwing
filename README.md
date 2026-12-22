@@ -68,3 +68,10 @@ For the implementation details, test history, and study notes, see
 The command console is unauthenticated. The Rust probe connects to
 `127.0.0.1`; do not expose TCP port `1139` to an untrusted network. Only one
 process should receive UDP port `5501` at a time.
+
+The GCS dashboard also includes simulation-only pitch, roll, yaw, and throttle
+sliders. The surface commands are capped at `±0.02` and throttle at `0.60`.
+They require the running JSBSim command console and do not start or stop the
+simulation; lift is produced by airspeed and attitude. Keep the dashboard
+bound to localhost because its controls, like the JSBSim command console, are
+unauthenticated.

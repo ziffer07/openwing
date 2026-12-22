@@ -1,8 +1,8 @@
 # OpenWing GCS
 
-The first GCS milestone is a read-only browser dashboard. This process owns
-the JSBSim UDP telemetry socket, keeps the latest aircraft sample, and sends
-updates to connected browsers over a WebSocket.
+The browser dashboard displays JSBSim UDP telemetry and provides bounded
+simulation inputs for pitch, roll, yaw, and throttle. Rust sends those commands
+to the JSBSim TCP command console.
 
 ## Run
 
@@ -25,7 +25,24 @@ OW_UDP_BIND=0.0.0.0:5501 OW_HTTP_BIND=127.0.0.1:3000 cargo run
 
 `OW_UDP_BIND` is the single UDP socket that receives the stream. `OW_HTTP_BIND`
 controls the browser server; use `0.0.0.0:3000` only when you want to open the
-dashboard from another machine.
+dashboard from another machine. The dashboard connects to
+`127.0.0.1:1139` for JSBSim controls by default; override this with
+`OW_JSBSIM_COMMAND_ADDR` when using a different simulation command port.
+
+## Simulation controls
+
+The four sliders issue normalized JSBSim commands for elevator (pitch),
+aileron (roll), rudder (yaw), and throttle. Surface inputs are limited to
+`±0.02` and throttle to `0.60`; these are conservative initial simulation
+limits, not validated flight-control settings. JSBSim must already be running
+with its TCP command console enabled. Lift is an aerodynamic response to
+airspeed and attitude, not a direct command, and these controls do not start or
+stop the simulation.
+
+The command console and dashboard controls are unauthenticated. Keep the
+dashboard bound to localhost and do not expose its HTTP/WebSocket endpoint or
+the JSBSim command port to untrusted networks. Use these controls for
+simulation only.
 
 ## Telemetry fields
 
