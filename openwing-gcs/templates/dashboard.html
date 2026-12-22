@@ -47,6 +47,56 @@
         </article>
       </section>
 
+      <section class="controls-panel" aria-labelledby="controls-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SIMULATION INPUTS</p>
+            <h2 id="controls-title">Flight controls</h2>
+          </div>
+          <p id="controls-status" class="controls-status" aria-live="polite">
+            Connect to the dashboard to enable controls
+          </p>
+        </div>
+        <div class="controls-grid">
+          <label class="control-card" for="pitch-control">
+            <span class="control-heading">
+              <span>Pitch <small>Elevator</small></span>
+              <output id="pitch-control-value" for="pitch-control">0.000</output>
+            </span>
+            <input id="pitch-control" type="range" min="-0.02" max="0.02" step="0.001" value="0" data-axis="pitch" disabled>
+            <span class="control-range"><span>Nose down</span><span>Nose up</span></span>
+          </label>
+          <label class="control-card" for="roll-control">
+            <span class="control-heading">
+              <span>Roll <small>Aileron</small></span>
+              <output id="roll-control-value" for="roll-control">0.000</output>
+            </span>
+            <input id="roll-control" type="range" min="-0.02" max="0.02" step="0.001" value="0" data-axis="roll" disabled>
+            <span class="control-range"><span>Left</span><span>Right</span></span>
+          </label>
+          <label class="control-card" for="yaw-control">
+            <span class="control-heading">
+              <span>Yaw <small>Rudder</small></span>
+              <output id="yaw-control-value" for="yaw-control">0.000</output>
+            </span>
+            <input id="yaw-control" type="range" min="-0.02" max="0.02" step="0.001" value="0" data-axis="yaw" disabled>
+            <span class="control-range"><span>Left</span><span>Right</span></span>
+          </label>
+          <label class="control-card" for="throttle-control">
+            <span class="control-heading">
+              <span>Throttle <small>Thrust / speed</small></span>
+              <output id="throttle-control-value" for="throttle-control">0.00</output>
+            </span>
+            <input id="throttle-control" type="range" min="0" max="0.6" step="0.01" value="0" data-axis="throttle" disabled>
+            <span class="control-range"><span>Idle</span><span>Limited power</span></span>
+          </label>
+        </div>
+        <p class="control-note">
+          Simulation only. Surface commands are limited to ±0.02 and throttle to 0.60.
+          Lift is produced by airspeed and attitude; it is not a direct control input.
+        </p>
+      </section>
+
       <section class="charts" aria-label="Aircraft attitude and rate history">
         <article class="chart-card">
           <h2>Roll angle <span>degrees</span></h2>
@@ -62,7 +112,7 @@
         </article>
       </section>
 
-      <footer>Read-only dashboard · telemetry via JSBSim UDP</footer>
+      <footer>Telemetry via JSBSim UDP · flight inputs via the local JSBSim command console</footer>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
     <script src="/assets/dashboard.js"></script>

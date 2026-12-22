@@ -87,7 +87,8 @@ h1 {
 }
 
 .readout,
-.chart-card {
+.chart-card,
+.controls-panel {
   border: 1px solid #293943;
   border-radius: 12px;
   background: #18242d;
@@ -119,6 +120,105 @@ h1 {
   font-size: 0.78rem;
   font-weight: 450;
   letter-spacing: 0;
+}
+
+.controls-panel {
+  margin-bottom: 16px;
+  padding: 20px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 17px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 6px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.controls-status,
+.control-note {
+  margin: 0;
+  color: #91a1ab;
+  font-size: 0.8rem;
+}
+
+.controls-status {
+  text-align: right;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.control-card {
+  display: block;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #293943;
+  border-radius: 9px;
+  background: #131e26;
+}
+
+.control-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.control-heading small {
+  display: block;
+  margin-top: 3px;
+  color: #91a1ab;
+  font-size: 0.72rem;
+  font-weight: 450;
+}
+
+.control-heading output {
+  color: #c6d5de;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+}
+
+.control-card input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: #61b8f3;
+  cursor: pointer;
+}
+
+.control-card input:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.control-range {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  color: #82939e;
+  font-size: 0.65rem;
+}
+
+.control-note {
+  margin-top: 14px;
+  line-height: 1.5;
 }
 
 .charts {
@@ -167,6 +267,10 @@ footer {
   .readouts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .controls-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 560px) {
@@ -198,6 +302,28 @@ footer {
   .charts {
     grid-template-columns: minmax(0, 1fr);
     gap: 11px;
+  }
+
+  .controls-panel {
+    padding: 15px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .controls-status {
+    text-align: left;
+  }
+
+  .controls-grid {
+    gap: 9px;
+  }
+
+  .control-card {
+    padding: 11px;
   }
 
   .chart-wide {

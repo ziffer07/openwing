@@ -3,7 +3,10 @@ const TELEMETRY_TIMEOUT_MS = 1500;
 
 const indicator = document.getElementById("connection-indicator");
 const connectionLabel = document.getElementById("connection-label");
+const controlsStatus = document.getElementById("controls-status");
+const controlInputs = [...document.querySelectorAll(".control-card input")];
 let lastTelemetryAt = 0;
+const lastControlSentAt = new Map();
 let socket;
 let reconnectTimer;
 
@@ -69,12 +72,56 @@ function setConnectionStatus(connected) {
     && Date.now() - lastTelemetryAt < TELEMETRY_TIMEOUT_MS;
   const online = connected && telemetryFresh;
 
+  controlInputs.forEach((input) => {
+    input.disabled = !connected;
+  });
   indicator.className = `indicator ${online ? "online" : "offline"}`;
   connectionLabel.textContent = !connected
     ? "WebSocket disconnected"
     : telemetryFresh
       ? "Telemetry live"
       : "Waiting for telemetry";
+  if (!connected) {
+    controlsStatus.textContent = "Reconnect to enable controls";
+  } else if (controlsStatus.textContent === "Reconnect to enable controls") {
+    controlsStatus.textContent = "Connected; waiting for JSBSim command response";
+  }
+}
+
+function sendControl(input) {
+  if (socket?.readyState !== WebSocket.OPEN) {
+    controlsStatus.textContent = "Dashboard disconnected; command not sent";
+    return;
+  }
+
+  socket.send(JSON.stringify({
+    type: "set_control",
+    axis: input.dataset.axis,
+    value: Number(input.value),
+  }));
+}
+
+for (const input of controlInputs) {
+  const output = document.getElementById(`${input.id}-value`);
+  const decimals = input.dataset.axis === "throttle" ? 2 : 3;
+  const updateValue = () => {
+    output.value = Number(input.value).toFixed(decimals);
+    output.textContent = output.value;
+  };
+  input.addEventListener("input", () => {
+    updateValue();
+    const now = Date.now();
+    const lastSentAt = lastControlSentAt.get(input.dataset.axis) ?? 0;
+    if (now - lastSentAt >= 100) {
+      sendControl(input);
+      lastControlSentAt.set(input.dataset.axis, now);
+    }
+  });
+  input.addEventListener("change", () => {
+    updateValue();
+    sendControl(input);
+    lastControlSentAt.set(input.dataset.axis, Date.now());
+  });
 }
 
 function updateReadout(id, value, decimals) {
@@ -94,9 +141,20 @@ function connect() {
   const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
   socket = new WebSocket(`${protocol}//${window.location.host}/ws`);
 
-  socket.addEventListener("open", () => setConnectionStatus(true));
+  socket.addEventListener("open", () => {
+    controlsStatus.textContent = "Connected; waiting for JSBSim command response";
+    setConnectionStatus(true);
+  });
   socket.addEventListener("message", (event) => {
-    const sample = JSON.parse(event.data);
+    const message = JSON.parse(event.data);
+    if (message.type === "control_result") {
+      controlsStatus.textContent = message.ok
+        ? `${message.axis} command accepted: ${Number(message.value).toFixed(3)}`
+        : `Control rejected: ${message.error}`;
+      return;
+    }
+
+    const sample = message;
     lastTelemetryAt = Date.now();
 
     updateReadout("airspeed", sample.airspeed, 1);
